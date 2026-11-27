@@ -98,3 +98,11 @@ A 100-tree random forest is trained on each data source and evaluated on the sam
 **Read the metrics:** accuracy is the fraction of correct predictions; macro F1 weights both income classes equally; AUROC measures ranking across decision thresholds. AUROC is not accuracy. Always predicting the majority class already gives about 76.1% accuracy, which is why accuracy alone is insufficient.
 
 Source: [five-seed results table](figures/teammate_style/results_table.md) and [cached forest evaluations](runs/teammate_style/rf_eval.json). These are the newer RF results, not the original five-classifier gap evaluation.
+
+### What improved?
+
+The newer RF evaluation improves from **0.534 to 0.756 macro F1** between the first-pass and tuned QTabGAN configurations. Within-class numeric variation increases from roughly **17% to 84%** of the real-data level, indicating a substantial reduction in repetitive output. The Gaussian control retains roughly 86% of real variation.
+
+![Validation accuracy, macro F1, AUROC and average precision over training](figures/teammate_style/fig1b_validation_scores.png)
+
+*Validation diagnostics: three seeds per model, evaluated every ten epochs. Lines show means and shaded bands show the seed minimum–maximum range, not confidence intervals. These curves are separate experiments from the five-seed test table.*
