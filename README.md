@@ -190,3 +190,17 @@ bash scripts/get_data.sh
 `optuna` and `matplotlib` are needed for search and plotting but are not currently listed in `requirements.txt`. Its core versions record the experiment environment; CTGAN is not pinned there (the reported version was a development build). Installation and exact rerun behavior depend on available package versions and platform support.
 
 On PowerShell, activate with `.venv\Scripts\Activate.ps1`. Bash scripts require Git Bash, WSL or another Bash environment. Alternatively, place the [CTAB-GAN+ Adult.csv](https://github.com/Team-TUD/CTAB-GAN-Plus/blob/main/Real_Datasets/Adult.csv) at `data/Adult.csv`; the expected shape is 48,842 × 14. Raw data is not committed here.
+
+### Start small
+
+```bash
+python -m pytest -q tests
+python scripts/run.py --epochs 5 --eval quick --tune --out runs/readme_demo/quantum
+python scripts/run.py --epochs 5 --eval quick --tune --source gaussian --out runs/readme_demo/gaussian
+```
+
+These are smoke experiments, **not** the final tuned configurations. The quantum command uses the configuration defaults; the early matched Gaussian example changes the latent source.
+
+The seven core tests cover simulator probability/gradient agreement with PennyLane, finite-shot behavior, preprocessing, split sizes, circuit updates and frozen-circuit behavior. Run them in your environment; their presence is not a claim that they passed on every machine.
+
+Inspect the documented configuration choices with `python -m qtabgan.config`. A run writes `result.json`, `history.json` and a locally generated `fake.csv` to its output directory.
