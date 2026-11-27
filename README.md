@@ -172,3 +172,21 @@ The earlier **1.51 → 0.22** composite-score progression uses historical two-se
 | Relationships between columns | [Association heatmaps](figures/fig5_correlation_heatmaps.png) |
 
 Each plot has source and interpretation notes: [newer figure guide](figures/teammate_style/README.md) · [original figure guide](figures/FIGURES.md). Captions matter: some plots show one seed, others means across seeds; some are validation experiments, others test evaluations. Descriptive figure recipes were selected using confirmation-test scores, so they are not independent new confirmation.
+
+## Run locally
+
+### Set up an environment
+
+```bash
+git clone https://github.com/Mitanshcodes/QTabGan.git
+cd QTabGan
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install optuna matplotlib
+bash scripts/get_data.sh
+```
+
+`optuna` and `matplotlib` are needed for search and plotting but are not currently listed in `requirements.txt`. Its core versions record the experiment environment; CTGAN is not pinned there (the reported version was a development build). Installation and exact rerun behavior depend on available package versions and platform support.
+
+On PowerShell, activate with `.venv\Scripts\Activate.ps1`. Bash scripts require Git Bash, WSL or another Bash environment. Alternatively, place the [CTAB-GAN+ Adult.csv](https://github.com/Team-TUD/CTAB-GAN-Plus/blob/main/Real_Datasets/Adult.csv) at `data/Adult.csv`; the expected shape is 48,842 × 14. Raw data is not committed here.
