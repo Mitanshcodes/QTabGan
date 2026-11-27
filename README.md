@@ -106,3 +106,22 @@ The newer RF evaluation improves from **0.534 to 0.756 macro F1** between the fi
 ![Validation accuracy, macro F1, AUROC and average precision over training](figures/teammate_style/fig1b_validation_scores.png)
 
 *Validation diagnostics: three seeds per model, evaluated every ten epochs. Lines show means and shaded bands show the seed minimum–maximum range, not confidence intervals. These curves are separate experiments from the five-seed test table.*
+
+### Does the quantum source help overall?
+
+The original confirmation study evaluates utility with five classifiers and combines F1 deficit, categorical JS distance and association error into a declared tuning score:
+
+```text
+score = (F1 deficit / 0.2365
+       + categorical JS distance / 0.3299
+       + association error / 2.906) / 3
+```
+
+Lower is better. The fixed scales come from pooled historical search results; this is a project-specific objective, not a standard benchmark or an accuracy percentage.
+
+| Validation-ranked pair | Quantum score | Gaussian score | Paired p-value |
+|---|---:|---:|---:|
+| Quality rank 1 | 0.235 ± 0.037 | 0.255 ± 0.018 | 0.381 |
+| Quality rank 2 | 0.222 ± 0.021 | 0.248 ± 0.020 | 0.222 |
+
+Five seeds per configuration; score-comparison p-values are uncorrected. These comparisons did not detect a significant overall advantage. They do not establish equivalence. Individual metrics have different tradeoffs; the complete pairwise tests and their correction family are in [runs/confirm/summary.md](runs/confirm/summary.md).
