@@ -235,3 +235,23 @@ python scripts/make_teammate_figures.py
 Some figures rebuild from committed metrics and histories. Distribution plots and fresh RF evaluation also need original data and generated `fake.csv` tables, which are not committed. The cached RF metrics support inspection, not a fresh independent evaluation. [teammate_style.sh](scripts/teammate_style.sh) records the additional runs, but retained result files alone cannot recreate missing synthetic tables without training.
 
 </details>
+
+## Repository map
+
+```text
+qtabgan/
+  config.py       Model settings and paper/ambiguous/unstated provenance
+  data.py         Dataset split, preprocessing and decoding
+  sim.py          Batched differentiable statevector simulator
+  model.py        Latent sources, mapper, discriminator and training
+  evaluate.py     Utility deficits, fidelity metrics and paper-guess evaluation
+  diagnostics.py  RF scores, calibration error and diversity diagnostics
+scripts/          Training, search, confirmation and plotting entry points
+tests/            Core simulator and pipeline correctness checks
+runs/             Configurations, histories, metrics, logs and Optuna studies
+figures/          Exported graphs, PDFs and interpretation notes
+DETAILS.md        End-to-end research account
+REPRODUCIBILITY.md Historical results, experimental choices and caveats
+```
+
+The source is an independent QTabGAN reconstruction. An earlier CTGAN-generator modification tested a different architecture; it is not the implementation used for the main QTabGAN study. The current CTGAN runner imports the classical `ctgan` package.
