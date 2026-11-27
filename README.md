@@ -266,3 +266,14 @@ The source is an independent QTabGAN reconstruction. An earlier CTGAN-generator 
 - **Privacy:** generating synthetic rows does not itself establish a privacy guarantee; privacy leakage was not evaluated.
 
 Potential extensions include extra datasets, tuned CTGAN comparisons, a prespecified equivalence test, and testing a combined output/moment-loss recipe. These are future work, not completed results in this repository.
+
+## References
+
+1. Kumari, S., Achutha, R., & Sivaraman, V. (2026). [QTabGAN: A Hybrid Quantum-Classical GAN for Tabular Data Synthesis](https://arxiv.org/abs/2602.12704v2).
+2. Xu, L., Skoularidou, M., Cuesta-Infante, A., & Veeramachaneni, K. (2019). [Modeling Tabular Data Using Conditional GAN](https://arxiv.org/abs/1907.00503). NeurIPS.
+3. Zhao, Z., Kunar, A., Birke, R., & Chen, L. Y. (2022). [CTAB-GAN+: Enhancing Tabular Data Synthesis](https://arxiv.org/abs/2204.00401). See also the [public evaluation code](https://github.com/Team-TUD/CTAB-GAN-Plus).
+4. Akiba, T., Sano, S., Yanase, T., Ohta, T., & Koyama, M. (2019). [Optuna: A Next-generation Hyperparameter Optimization Framework](https://arxiv.org/abs/1907.10902). KDD.
+
+## License
+
+Code is released under the [MIT License](LICENSE). Dataset and upstream-library terms remain those of their respective sources.
