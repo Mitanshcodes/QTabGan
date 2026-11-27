@@ -25,3 +25,7 @@ Real tables combine numbers, categories and relationships between columns. Gener
 2. Does the quantum source add value compared with ordinary Gaussian noise?
 
 The engineering work spans a differentiable circuit simulator, conditional GAN training, hyperparameter search, statistical evaluation and experiment reporting.
+
+> **Main finding:** Systematic tuning substantially improved this reconstruction. On Adult, the tuned quantum and Gaussian models reached similar downstream macro F1; the planned five-seed composite-score comparisons did not detect a statistically significant overall quantum advantage. The Gaussian recipes required less measured training time.
+>
+> This is evidence from one dataset and simulator experiments—not proof that the approaches are equivalent, or a general claim about quantum machine learning.
