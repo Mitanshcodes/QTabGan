@@ -150,3 +150,12 @@ Two complementary evaluations appear in this repository:
 They differ in preprocessing and synthetic training-row usage, so their F1 numbers should not be interchanged. Statistical fidelity metrics compare generated data with the full real table, including test rows; those statistics are not entirely holdout-isolated.
 
 The paper-matching study uses **unscaled kNN as a guess** at the unpublished evaluation. Real-data accuracy is approximately 0.778 versus the paper's 0.776. The closest confirmed Gaussian configuration has an accuracy deficit of −0.36 ± 0.38 percentage points and weighted-F1 deficit of 0.0069 ± 0.0029. This approximates reported gaps under an inferred protocol; it does not recover the authors' actual evaluation.
+
+### What still does not match?
+
+- Both tuned recipes smooth over Adult's strong spike at exactly 40 working hours per week.
+- Matching an average or spread does not ensure the full numeric distribution is correct.
+- Tuned QTabGAN has higher high-income recall in the RF evaluation, but lower accuracy than the Gaussian control. That is a precision–recall tradeoff, not an overall win.
+- The selected quantum recipes took about 1.7–11× the measured training time of their rank-matched Gaussian recipes. Runs shared a CPU and used different settings; this is a recipe-cost comparison, not an intrinsic quantum-hardware slowdown estimate.
+
+The earlier **1.51 → 0.22** composite-score progression uses historical two-seed literal-settings results and five-seed tuned results. The newer five-seed literal-settings rerun scores approximately **1.37**. Keep those generations of results distinct when quoting improvements.
