@@ -33,3 +33,25 @@ The engineering work spans a differentiable circuit simulator, conditional GAN t
 **Explore:** [Architecture](#architecture) · [Results](#results) · [Experiments](#experiment-design) · [Figures](#figures) · [Run locally](#run-locally) · [Repository map](#repository-map) · [Limitations](#limitations)
 
 For the complete research account, start with [DETAILS.md](DETAILS.md). For the experimental record and decisions, see [REPRODUCIBILITY.md](REPRODUCIBILITY.md) and the [written search plan](runs/optuna/PLAN.md).
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Q["8-qubit circuit"] --> P["256 probabilities"]
+    P --> M["Classical mapper"]
+    Z["Gaussian noise: control"] --> M
+    Y["Income label"] --> M
+    M --> F["Generated row"]
+    F --> D["Discriminator"]
+    R["Real row"] --> D
+    Y --> D
+```
+
+The quantum and Gaussian inputs are alternative generator sources, not inputs used together.
+
+- **Circuit:** Hadamard initialization, optional per-row RY noise encoding, trainable RY/RZ rotations and a ring of CNOT gates. The selected quantum recipe uses 8 qubits, 4 layers and 300 measurement shots per generated row.
+- **Mapper and discriminator:** label-conditioned feed-forward networks implemented in PyTorch, with configurable widths, output handling, losses and update schedules.
+- **Simulator:** a batched statevector implementation checked against PennyLane for probabilities and gradients. Finite-shot samples are used in the forward pass; backpropagation uses a straight-through surrogate through exact probabilities. This is not hardware parameter-shift training.
+
+Implementation: [model.py](qtabgan/model.py) · [sim.py](qtabgan/sim.py) · [configuration provenance](qtabgan/config.py)
