@@ -14,3 +14,14 @@ Independent reconstruction · Controlled comparisons · Reproducible experiments
 University of Maryland · FIRE · Quantum Machine Learning
 
 </div>
+
+## The question
+
+Real tables combine numbers, categories and relationships between columns. Generating plausible rows is useful only if those relationships survive: a predictor trained on generated data should still work on real people.
+
+[QTabGAN](https://arxiv.org/abs/2602.12704v2) proposes a hybrid generator: a small quantum circuit produces a probability vector, and a classical neural network turns it into a table row. This project reconstructs that design and asks:
+
+1. Can an independent implementation approach the paper's reported Adult results?
+2. Does the quantum source add value compared with ordinary Gaussian noise?
+
+The engineering work spans a differentiable circuit simulator, conditional GAN training, hyperparameter search, statistical evaluation and experiment reporting.
