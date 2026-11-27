@@ -204,3 +204,34 @@ These are smoke experiments, **not** the final tuned configurations. The quantum
 The seven core tests cover simulator probability/gradient agreement with PennyLane, finite-shot behavior, preprocessing, split sizes, circuit updates and frozen-circuit behavior. Run them in your environment; their presence is not a claim that they passed on every machine.
 
 Inspect the documented configuration choices with `python -m qtabgan.config`. A run writes `result.json`, `history.json` and a locally generated `fake.csv` to its output directory.
+
+### Reproduction workflows
+
+<details>
+<summary><strong>Search, confirmation and training-length commands</strong></summary>
+
+```bash
+python scripts/reference_points.py --out runs/reference
+bash scripts/screen.sh
+JOBS=6 bash scripts/optuna_pipeline.sh
+bash scripts/training_length.sh
+python scripts/summarize.py final runs/confirm runs/reference/result.json
+```
+
+The checked-in scripts use their recorded output paths and may resume or skip completed work already in `runs/`. Running them in this checkout does **not** automatically produce a new independent rerun. Use a separate experiment copy and fresh destinations when reproducing from scratch; inspect each script's path/selection rules first. `OPTUNA_ROOT` supports a separate search database, but confirmation and figure scripts also have their own fixed paths.
+
+Parallel runs can be expensive. Set concurrency for your machine; do not interpret historical timing as a runtime guarantee.
+
+</details>
+
+<details>
+<summary><strong>Rebuild the figures</strong></summary>
+
+```bash
+python scripts/make_figures.py
+python scripts/make_teammate_figures.py
+```
+
+Some figures rebuild from committed metrics and histories. Distribution plots and fresh RF evaluation also need original data and generated `fake.csv` tables, which are not committed. The cached RF metrics support inspection, not a fresh independent evaluation. [teammate_style.sh](scripts/teammate_style.sh) records the additional runs, but retained result files alone cannot recreate missing synthetic tables without training.
+
+</details>
