@@ -68,3 +68,15 @@ Implementation: [model.py](qtabgan/model.py) · [sim.py](qtabgan/sim.py) · [con
 | Real-copy reference | A metric reference using real training rows as synthetic data |
 
 Early matched runs hold the classical architecture fixed. Final search winners can have different network widths and training settings: they compare independently tuned recipes under equal trial budgets. The often-quoted **64-parameter difference** applies to an early matched configuration, not every final winner.
+
+### Data
+
+The experiments use the label-encoded Adult census table distributed with CTAB-GAN+: **48,842 rows and 14 columns**, including the income target. The task is to predict income above $50,000; approximately 24% of rows belong to that class.
+
+| Split | Rows | Purpose |
+|---|---:|---|
+| Training during search | 31,258 | Fit the generator |
+| Validation | 7,815 | Select settings |
+| Held-out test | 9,769 | Evaluate selected configurations |
+
+Confirmation generators use the full 39,073-row training portion. Splits are stratified with a fixed split seed. Numeric preprocessing follows the paper's clipping and scaling approach; categories are one-hot encoded. Preprocessing is fitted on generator-training rows.
