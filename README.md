@@ -55,3 +55,16 @@ The quantum and Gaussian inputs are alternative generator sources, not inputs us
 - **Simulator:** a batched statevector implementation checked against PennyLane for probabilities and gradients. Finite-shot samples are used in the forward pass; backpropagation uses a straight-through surrogate through exact probabilities. This is not hardware parameter-shift training.
 
 Implementation: [model.py](qtabgan/model.py) · [sim.py](qtabgan/sim.py) · [configuration provenance](qtabgan/config.py)
+
+### Controls and baselines
+
+| Version | What it tests |
+|---|---|
+| Quantum | Circuit-derived latent input followed by a classical mapper |
+| Gaussian control | Ordinary normal random input in the same model family |
+| Frozen quantum | Whether updating the circuit matters in the earlier matched experiment |
+| CTGAN | An established classical tabular generator, run with default settings |
+| Independent marginals | A reference that preserves individual columns but destroys their relationships |
+| Real-copy reference | A metric reference using real training rows as synthetic data |
+
+Early matched runs hold the classical architecture fixed. Final search winners can have different network widths and training settings: they compare independently tuned recipes under equal trial budgets. The often-quoted **64-parameter difference** applies to an early matched configuration, not every final winner.
