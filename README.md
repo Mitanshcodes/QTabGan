@@ -159,3 +159,16 @@ The paper-matching study uses **unscaled kNN as a guess** at the unpublished eva
 - The selected quantum recipes took about 1.7–11× the measured training time of their rank-matched Gaussian recipes. Runs shared a CPU and used different settings; this is a recipe-cost comparison, not an intrinsic quantum-hardware slowdown estimate.
 
 The earlier **1.51 → 0.22** composite-score progression uses historical two-seed literal-settings results and five-seed tuned results. The newer five-seed literal-settings rerun scores approximately **1.37**. Keep those generations of results distinct when quoting improvements.
+
+## Figures
+
+| Evidence | Figure |
+|---|---|
+| Ranking and precision–recall on real test rows | [ROC and PR curves](figures/teammate_style/fig2_roc_pr.png) |
+| Numeric distribution strengths and failures | [Empirical CDFs](figures/teammate_style/fig3_cdfs.png) |
+| Cross-seed results and composite scores | [Forest plot](figures/teammate_style/fig4_forest.png) |
+| Numeric variation and category coverage | [Diversity checks](figures/teammate_style/fig6_diversity.png) |
+| Optimization history and approximate parameter importance | [Optuna](figures/teammate_style/fig7_optuna.png) |
+| Relationships between columns | [Association heatmaps](figures/fig5_correlation_heatmaps.png) |
+
+Each plot has source and interpretation notes: [newer figure guide](figures/teammate_style/README.md) · [original figure guide](figures/FIGURES.md). Captions matter: some plots show one seed, others means across seeds; some are validation experiments, others test evaluations. Descriptive figure recipes were selected using confirmation-test scores, so they are not independent new confirmation.
