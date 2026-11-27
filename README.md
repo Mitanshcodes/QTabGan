@@ -255,3 +255,14 @@ REPRODUCIBILITY.md Historical results, experimental choices and caveats
 ```
 
 The source is an independent QTabGAN reconstruction. An earlier CTGAN-generator modification tested a different architecture; it is not the implementation used for the main QTabGAN study. The current CTGAN runner imports the classical `ctgan` package.
+
+## Limitations
+
+- **Scope:** one dataset, simulator experiments and a limited search budget. No real quantum-hardware experiment is reported.
+- **Statistical power:** five confirmation seeds do not establish equivalence. Seed indices are paired; random streams need not be identical.
+- **Model selection:** some figures use the recipe with the best mean confirmation-test score and are descriptive.
+- **Baseline budget:** CTGAN was not given the same hyperparameter search, so this is not a state-of-the-art benchmark claim.
+- **Implementation uncertainty:** the paper leaves training choices unclear. The inventory's counts of stated, ambiguous and unstated settings refer to a particular set of configuration fields.
+- **Privacy:** generating synthetic rows does not itself establish a privacy guarantee; privacy leakage was not evaluated.
+
+Potential extensions include extra datasets, tuned CTGAN comparisons, a prespecified equivalence test, and testing a combined output/moment-loss recipe. These are future work, not completed results in this repository.
