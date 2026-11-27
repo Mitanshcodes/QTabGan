@@ -29,3 +29,7 @@ The engineering work spans a differentiable circuit simulator, conditional GAN t
 > **Main finding:** Systematic tuning substantially improved this reconstruction. On Adult, the tuned quantum and Gaussian models reached similar downstream macro F1; the planned five-seed composite-score comparisons did not detect a statistically significant overall quantum advantage. The Gaussian recipes required less measured training time.
 >
 > This is evidence from one dataset and simulator experiments—not proof that the approaches are equivalent, or a general claim about quantum machine learning.
+
+**Explore:** [Architecture](#architecture) · [Results](#results) · [Experiments](#experiment-design) · [Figures](#figures) · [Run locally](#run-locally) · [Repository map](#repository-map) · [Limitations](#limitations)
+
+For the complete research account, start with [DETAILS.md](DETAILS.md). For the experimental record and decisions, see [REPRODUCIBILITY.md](REPRODUCIBILITY.md) and the [written search plan](runs/optuna/PLAN.md).
