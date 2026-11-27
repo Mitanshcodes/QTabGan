@@ -80,3 +80,21 @@ The experiments use the label-encoded Adult census table distributed with CTAB-G
 | Held-out test | 9,769 | Evaluate selected configurations |
 
 Confirmation generators use the full 39,073-row training portion. Splits are stratified with a fixed split seed. Numeric preprocessing follows the paper's clipping and scaling approach; categories are one-hot encoded. Preprocessing is fitted on generator-training rows.
+
+## Results
+
+### Can generated data train a useful predictor?
+
+A 100-tree random forest is trained on each data source and evaluated on the same **9,769 real test rows**. Values below are mean ± sample standard deviation over five generator seeds; the real-data reference varies the forest seed instead.
+
+| Training data | Accuracy | Macro F1 | AUROC |
+|---|---:|---:|---:|
+| First-pass QTabGAN | 0.709 ± 0.102 | 0.534 ± 0.087 | 0.653 ± 0.113 |
+| Tuned QTabGAN | 0.807 ± 0.024 | **0.756 ± 0.015** | 0.875 ± 0.008 |
+| Tuned Gaussian control | 0.829 ± 0.010 | **0.756 ± 0.010** | 0.871 ± 0.014 |
+| Default CTGAN | 0.829 ± 0.005 | 0.759 ± 0.008 | 0.880 ± 0.004 |
+| Real training data | 0.861 ± 0.003 | 0.797 ± 0.003 | 0.909 ± 0.001 |
+
+**Read the metrics:** accuracy is the fraction of correct predictions; macro F1 weights both income classes equally; AUROC measures ranking across decision thresholds. AUROC is not accuracy. Always predicting the majority class already gives about 76.1% accuracy, which is why accuracy alone is insufficient.
+
+Source: [five-seed results table](figures/teammate_style/results_table.md) and [cached forest evaluations](runs/teammate_style/rf_eval.json). These are the newer RF results, not the original five-classifier gap evaluation.
