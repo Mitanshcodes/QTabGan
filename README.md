@@ -139,3 +139,14 @@ Five seeds per configuration; score-comparison p-values are uncorrected. These c
 | Training-length study | Two selected recipes × three seeds; 300 epochs | Describe quality changes with longer training |
 
 Optuna uses TPE and successive-halving pruning, with the first check at epoch 20. Each quality study has 21 completed and 19 pruned trials. Equal trial counts are **not equal compute budgets**. The [plan](runs/optuna/PLAN.md), [search reports](runs/optuna/report_score.md) and [SQLite studies](runs/optuna/studies.db) preserve the decisions and outcomes.
+
+### Evaluation choices matter
+
+Two complementary evaluations appear in this repository:
+
+1. **CTAB-GAN+-style evaluation:** train classifiers on real and synthetic data; report real-minus-synthetic accuracy, F1 and AUC deficits, averaged over five classifiers in confirmation.
+2. **RF diagnostics:** train a single 100-tree random forest on a full generated table and report absolute test scores, as in the results table above.
+
+They differ in preprocessing and synthetic training-row usage, so their F1 numbers should not be interchanged. Statistical fidelity metrics compare generated data with the full real table, including test rows; those statistics are not entirely holdout-isolated.
+
+The paper-matching study uses **unscaled kNN as a guess** at the unpublished evaluation. Real-data accuracy is approximately 0.778 versus the paper's 0.776. The closest confirmed Gaussian configuration has an accuracy deficit of −0.36 ± 0.38 percentage points and weighted-F1 deficit of 0.0069 ± 0.0029. This approximates reported gaps under an inferred protocol; it does not recover the authors' actual evaluation.
