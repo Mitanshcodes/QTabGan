@@ -125,3 +125,17 @@ Lower is better. The fixed scales come from pooled historical search results; th
 | Quality rank 2 | 0.222 ± 0.021 | 0.248 ± 0.020 | 0.222 |
 
 Five seeds per configuration; score-comparison p-values are uncorrected. These comparisons did not detect a significant overall advantage. They do not establish equivalence. Individual metrics have different tradeoffs; the complete pairwise tests and their correction family are in [runs/confirm/summary.md](runs/confirm/summary.md).
+
+## Experiment design
+
+| Stage | Budget | Purpose |
+|---|---|---|
+| Initial reconstruction | Hand-selected settings and early controls | Establish a working implementation and diagnose collapse |
+| Random search | 20 configurations per arm | Explore missing settings with matched shared choices |
+| Sensitivity screening | 112 runs; 40 epochs; two seeds per configuration | Identify settings with substantial local effects |
+| Quality search | 40 Optuna trials per arm; up to 60 epochs | Optimize the same quality objective |
+| Paper-matching search | A separate 40 trials per arm | Approach reported gaps under an explicitly inferred evaluator |
+| Confirmation | Six configurations × five seeds; 150 epochs | Evaluate validation-selected candidates on the test split |
+| Training-length study | Two selected recipes × three seeds; 300 epochs | Describe quality changes with longer training |
+
+Optuna uses TPE and successive-halving pruning, with the first check at epoch 20. Each quality study has 21 completed and 19 pruned trials. Equal trial counts are **not equal compute budgets**. The [plan](runs/optuna/PLAN.md), [search reports](runs/optuna/report_score.md) and [SQLite studies](runs/optuna/studies.db) preserve the decisions and outcomes.
